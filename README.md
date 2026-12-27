@@ -2,7 +2,7 @@
 
 API REST de gestion de livres, développée pas à pas pour apprendre Spring Boot et les tests logiciels.
 
-> Projet en cours : le socle Spring Boot est en place, les premiers endpoints arrivent.
+> Projet en cours : l'API expose la liste des livres, les autres endpoints arrivent.
 
 ## Stack
 
@@ -22,7 +22,17 @@ Maven n'a pas besoin d'être installé.
 ./mvnw spring-boot:run
 ```
 
-L'application écoute sur http://localhost:8080. Aucune route n'est encore définie : une réponse 404 est normale.
+L'application écoute sur http://localhost:8080.
+
+## Endpoints
+
+| Méthode | URL | Description | Réponse |
+|---|---|---|---|
+| GET | `/books` | Liste tous les livres | 200, `[]` si aucun livre |
+
+```bash
+curl http://localhost:8080/books
+```
 
 ## Lancer les tests
 
