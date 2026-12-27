@@ -1,0 +1,20 @@
+package com.example.books;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.stereotype.Repository;
+
+@Repository
+public class InMemoryBookRepository implements BookRepository {
+
+    private final List<Book> books = new ArrayList<>(List.of(
+            new Book("123456", "titre 1", "author 1"),
+            new Book("123457", "titre 2", "author 2")
+    ));
+
+    @Override
+    public List<Book> findAll() {
+        return List.copyOf(books);
+    }
+}
