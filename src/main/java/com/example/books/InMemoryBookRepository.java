@@ -20,7 +20,7 @@ public class InMemoryBookRepository implements BookRepository {
     }
     @Override 
     public Optional<Book> findByIsbn(String isbn){
-        return books.stream().filter(b -> b.isbn().equals(isbn)).findFirst();
+        return books.stream().filter(b -> b.getIsbn().equals(isbn)).findFirst();
     }
     @Override
     public Book save(Book book){
@@ -30,7 +30,7 @@ public class InMemoryBookRepository implements BookRepository {
     @Override
     public Optional<Book> update(String isbn, Book book){
         for (int i=0 ; i<books.size() ; i++) {
-            if(books.get(i).isbn().equals(isbn)){
+            if(books.get(i).getIsbn().equals(isbn)){
                 books.set(i,book);
                 return Optional.of(book);
             }            
@@ -40,6 +40,6 @@ public class InMemoryBookRepository implements BookRepository {
     }
     @Override
     public boolean deleteByIsbn(String isbn){
-        return books.removeIf(b -> b.isbn().equals(isbn));
+        return books.removeIf(b -> b.getIsbn().equals(isbn));
     }
 }

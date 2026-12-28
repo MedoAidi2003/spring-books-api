@@ -40,12 +40,12 @@ public class BookController {
     @PostMapping
     public ResponseEntity<Book> createBook(@RequestBody Book book) {
         Book newBook = bookService.save(book);
-        URI location = URI.create("/books/"+book.isbn());
+        URI location = URI.create("/books/"+book.getIsbn());
         return ResponseEntity.created(location).body(newBook);
     }
     @PutMapping("/{isbn}")
     public ResponseEntity<Book> updateBook(@PathVariable String isbn, @RequestBody Book book) {
-        if (!isbn.equals(book.isbn())) {
+        if (!isbn.equals(book.getIsbn())) {
             return ResponseEntity.badRequest().build();
         }
         Optional<Book> updatedBook = bookService.update(isbn,book);
