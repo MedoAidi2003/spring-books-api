@@ -8,10 +8,13 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PutMapping;
+
 
 
 
@@ -39,6 +42,18 @@ public class BookController {
         Book newBook = bookService.save(book);
         URI location = URI.create("/books/"+book.isbn());
         return ResponseEntity.created(location).body(newBook);
+    }
+    @PutMapping("/{isbn}")
+    public ResponseEntity<Book> updateBook(@PathVariable String isbn, @RequestBody Book book) {
+        if (!isbn.equals(book.isbn())) {
+            return ResponseEntity.badRequest().build();
+        }
+        Optional<Book> updatedBook = bookService.update(isbn,book);
+        return updatedBook.isEmpty() ? ResponseEntity.notFound().build() : ResponseEntity.ok(updatedBook.get());
+    }
+    @DeleteMapping("/{isbn}")
+    public ResponseEntity<Void> deleteBook(@PathVariable String isbn){
+        return bookService.deleteByIsbn(isbn) ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
     }
     
     
