@@ -22,4 +22,9 @@ public class InMemoryBookRepository implements BookRepository {
     public Optional<Book> findByIsbn(String isbn){
         return books.stream().filter(b -> b.isbn().equals(isbn)).findFirst();
     }
+    @Override
+    public Book save(Book book){
+        books.add(book);
+        return book;
+    }
 }

@@ -19,4 +19,7 @@ public class BookService {
     public Optional<Book> findByIsbn(String isbn){
         return repo.findByIsbn(isbn);
     }
+    public Book save(Book book){
+        return repo.save(book);
+    }
 }

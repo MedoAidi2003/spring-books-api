@@ -2,7 +2,7 @@
 
 API REST de gestion de livres, développée pas à pas pour apprendre Spring Boot et les tests logiciels.
 
-> Projet en cours : l'API permet de lister les livres et d'en consulter un, les autres endpoints arrivent.
+> Projet en cours : l'API permet de lister, consulter et ajouter des livres. La modification et la suppression arrivent.
 
 ## Stack
 
@@ -22,7 +22,7 @@ Maven n'a pas besoin d'être installé.
 ./mvnw spring-boot:run
 ```
 
-L'application écoute sur http://localhost:8080.
+L'application écoute sur http://localhost:8080. Les livres sont stockés en mémoire : les ajouts sont perdus à chaque redémarrage.
 
 ## Endpoints
 
@@ -30,6 +30,7 @@ L'application écoute sur http://localhost:8080.
 |---|---|---|---|
 | GET | `/books` | Liste tous les livres | 200, `[]` si aucun livre |
 | GET | `/books/{isbn}` | Récupère un livre par son ISBN | 200, 404 si introuvable |
+| POST | `/books` | Ajoute un livre | 201 et en-tête `Location` |
 
 Lister les livres :
 
@@ -43,10 +44,19 @@ Consulter un livre :
 curl -i http://localhost:8080/books/123456
 ```
 
+Ajouter un livre :
+
+```bash
+curl -i -X POST http://localhost:8080/books \
+  -H "Content-Type: application/json" \
+  -d '{"isbn":"123458","title":"titre 3","author":"author 3"}'
+```
+
+Exemple de livre renvoyé :
+
 ```json
 {"isbn": "123456", "title": "titre 1", "author": "author 1"}
 ```
-
 ## Lancer les tests
 
 ```bash
