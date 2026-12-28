@@ -23,9 +23,19 @@ public class BookService {
         return repo.save(book);
     }
     public Optional<Book> update(String isbn, Book book){
-        return repo.update(isbn, book);
+        return repo.findByIsbn(isbn)
+            .map(bookFound -> {
+                bookFound.setAuthor(book.getAuthor());
+                bookFound.setTitle(book.getTitle());
+                return repo.save(bookFound);
+            });
     }
-    public boolean deleteByIsbn(String isbn){
-        return repo.deleteByIsbn(isbn);
+    public boolean deleteByIsbn(String isbn) {
+        return repo.findByIsbn(isbn)
+            .map(book -> {
+                repo.delete(book);
+                return true;
+            })
+            .orElse(false);
     }
 }

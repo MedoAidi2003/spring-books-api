@@ -40,7 +40,7 @@ public class BookController {
     @PostMapping
     public ResponseEntity<Book> createBook(@RequestBody Book book) {
         Book newBook = bookService.save(book);
-        URI location = URI.create("/books/"+book.getIsbn());
+        URI location = URI.create("/books/"+newBook.getIsbn());
         return ResponseEntity.created(location).body(newBook);
     }
     @PutMapping("/{isbn}")
