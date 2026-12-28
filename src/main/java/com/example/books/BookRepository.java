@@ -1,13 +1,10 @@
 package com.example.books;
 
-import java.util.List;
 import java.util.Optional;
 
-public interface BookRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
 
-    List<Book> findAll();
+public interface BookRepository extends JpaRepository<Book, Long> {
+
     Optional<Book> findByIsbn(String isbn);
-    Book save(Book book);
-    Optional<Book> update(String isbn, Book book);
-    boolean deleteByIsbn(String isbn);
 } 
