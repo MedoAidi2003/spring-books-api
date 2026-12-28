@@ -1,6 +1,7 @@
 package com.example.books;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -14,5 +15,8 @@ public class BookService {
     }
     public List<Book> findAll(){
         return repo.findAll();
+    }
+    public Optional<Book> findByIsbn(String isbn){
+        return repo.findByIsbn(isbn);
     }
 }

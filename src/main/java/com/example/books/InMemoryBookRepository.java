@@ -2,6 +2,7 @@ package com.example.books;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Repository;
 
@@ -16,5 +17,9 @@ public class InMemoryBookRepository implements BookRepository {
     @Override
     public List<Book> findAll() {
         return List.copyOf(books);
+    }
+    @Override 
+    public Optional<Book> findByIsbn(String isbn){
+        return books.stream().filter(b -> b.isbn().equals(isbn)).findFirst();
     }
 }
