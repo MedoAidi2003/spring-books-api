@@ -2,7 +2,7 @@
 
 API REST de gestion de livres, développée pas à pas pour apprendre Spring Boot et les tests logiciels.
 
-> Projet en cours : l'API expose la liste des livres, les autres endpoints arrivent.
+> Projet en cours : l'API permet de lister les livres et d'en consulter un, les autres endpoints arrivent.
 
 ## Stack
 
@@ -29,9 +29,22 @@ L'application écoute sur http://localhost:8080.
 | Méthode | URL | Description | Réponse |
 |---|---|---|---|
 | GET | `/books` | Liste tous les livres | 200, `[]` si aucun livre |
+| GET | `/books/{isbn}` | Récupère un livre par son ISBN | 200, 404 si introuvable |
+
+Lister les livres :
 
 ```bash
 curl http://localhost:8080/books
+```
+
+Consulter un livre :
+
+```bash
+curl -i http://localhost:8080/books/123456
+```
+
+```json
+{"isbn": "123456", "title": "titre 1", "author": "author 1"}
 ```
 
 ## Lancer les tests
