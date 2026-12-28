@@ -27,4 +27,19 @@ public class InMemoryBookRepository implements BookRepository {
         books.add(book);
         return book;
     }
+    @Override
+    public Optional<Book> update(String isbn, Book book){
+        for (int i=0 ; i<books.size() ; i++) {
+            if(books.get(i).isbn().equals(isbn)){
+                books.set(i,book);
+                return Optional.of(book);
+            }            
+        }
+        return Optional.empty();
+
+    }
+    @Override
+    public boolean deleteByIsbn(String isbn){
+        return books.removeIf(b -> b.isbn().equals(isbn));
+    }
 }

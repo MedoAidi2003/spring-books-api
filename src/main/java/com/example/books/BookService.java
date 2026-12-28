@@ -22,4 +22,10 @@ public class BookService {
     public Book save(Book book){
         return repo.save(book);
     }
+    public Optional<Book> update(String isbn, Book book){
+        return repo.update(isbn, book);
+    }
+    public boolean deleteByIsbn(String isbn){
+        return repo.deleteByIsbn(isbn);
+    }
 }
