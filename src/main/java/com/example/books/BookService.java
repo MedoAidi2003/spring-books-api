@@ -16,23 +16,23 @@ public class BookService {
     public BookService(BookRepository repo){
         this.repo=repo;
     }
-    public List<Book> findAll(){
-        return repo.findAll();
+    public List<BookResponse> findAll(){
+        return repo.findAll().stream().map(b -> BookResponse.from(b)).toList();
     }
-    public Optional<Book> findByIsbn(String isbn){
-        return repo.findByIsbn(isbn);
-    }
-    @Transactional
-    public Book save(Book book){
-        return repo.save(book);
+    public Optional<BookResponse> findByIsbn(String isbn){
+        return repo.findByIsbn(isbn).map(b -> BookResponse.from(b));
     }
     @Transactional
-    public Optional<Book> update(String isbn, Book book){
+    public BookResponse create(CreateBookRequest bookReq){
+        return BookResponse.from(repo.save(bookReq.toEntity()));
+    }
+    @Transactional
+    public Optional<BookResponse> update(String isbn, UpdateBookRequest bookReq){
         return repo.findByIsbn(isbn)
             .map(bookFound -> {
-                bookFound.setAuthor(book.getAuthor());
-                bookFound.setTitle(book.getTitle());
-                return bookFound;
+                bookFound.setAuthor(bookReq.author());
+                bookFound.setTitle(bookReq.title());
+                return BookResponse.from(bookFound);
             });
     }
     @Transactional

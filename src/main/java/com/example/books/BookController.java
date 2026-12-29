@@ -5,7 +5,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -29,27 +28,26 @@ public class BookController {
         this.bookService=bookService;
     }
     @GetMapping
-    public List<Book> getBooks(){
+    public List<BookResponse> getBooks(){
         return bookService.findAll();
     }
     @GetMapping("/{isbn}")
-    public ResponseEntity<Book> getBookByIsbn(@PathVariable String isbn) {
-        Optional<Book> book = bookService.findByIsbn(isbn);
-        return book.isEmpty() ? ResponseEntity.notFound().build() : ResponseEntity.ok(book.get());
+    public ResponseEntity<BookResponse> getBookByIsbn(@PathVariable String isbn) {
+        return bookService.findByIsbn(isbn)
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.notFound().build());
     }
     @PostMapping
-    public ResponseEntity<Book> createBook(@RequestBody Book book) {
-        Book newBook = bookService.save(book);
-        URI location = URI.create("/books/"+newBook.getIsbn());
-        return ResponseEntity.created(location).body(newBook);
+    public ResponseEntity<BookResponse> createBook(@RequestBody CreateBookRequest bookReq) {
+        BookResponse newBookRes = bookService.create(bookReq);
+        URI location = URI.create("/books/"+newBookRes.isbn());
+        return ResponseEntity.created(location).body(newBookRes);
     }
     @PutMapping("/{isbn}")
-    public ResponseEntity<Book> updateBook(@PathVariable String isbn, @RequestBody Book book) {
-        if (!isbn.equals(book.getIsbn())) {
-            return ResponseEntity.badRequest().build();
-        }
-        Optional<Book> updatedBook = bookService.update(isbn,book);
-        return updatedBook.isEmpty() ? ResponseEntity.notFound().build() : ResponseEntity.ok(updatedBook.get());
+    public ResponseEntity<BookResponse> updateBook(@PathVariable String isbn, @RequestBody UpdateBookRequest bookReq) {
+        return bookService.update(isbn,bookReq)
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.notFound().build());
     }
     @DeleteMapping("/{isbn}")
     public ResponseEntity<Void> deleteBook(@PathVariable String isbn){

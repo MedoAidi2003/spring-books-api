@@ -49,8 +49,10 @@ docker compose down
 | GET | `/books` | Liste tous les livres | 200, `[]` si aucun livre |
 | GET | `/books/{isbn}` | Récupère un livre par son ISBN | 200, 404 si introuvable |
 | POST | `/books` | Ajoute un livre | 201 et en-tête `Location` |
-| PUT | `/books/{isbn}` | Remplace un livre | 200, 400 si les ISBN diffèrent, 404 si introuvable |
+| PUT | `/books/{isbn}` | Remplace le titre et l'auteur d'un livre | 200, 404 si introuvable |
 | DELETE | `/books/{isbn}` | Supprime un livre | 204, 404 si introuvable |
+
+L'ISBN identifie un livre et ne peut pas être modifié : pour un `PUT`, il figure seulement dans l'URL. L'identifiant interne de la base n'est jamais exposé.
 
 Limite connue : ajouter un ISBN déjà existant est refusé par la base, mais l'API répond encore 500.
 
@@ -79,7 +81,7 @@ Modifier un livre :
 ```bash
 curl -i -X PUT http://localhost:8080/books/123456 \
   -H "Content-Type: application/json" \
-  -d '{"isbn":"123456","title":"nouveau titre","author":"author 1"}'
+  -d '{"title":"nouveau titre","author":"author 1"}'
 ```
 
 Supprimer un livre :
@@ -108,6 +110,7 @@ docker compose up -d
 - [x] Socle Spring Boot
 - [x] API REST des livres
 - [x] Persistance avec Spring Data JPA et PostgreSQL
+- [x] DTO pour séparer le contrat de l'API de l'entité
 - [ ] Validation et gestion des erreurs
 - [ ] Tests unitaires (JUnit, Mockito, AssertJ)
 - [ ] Tests d'intégration (MockMvc, Testcontainers) et couverture JaCoCo
