@@ -1,4 +1,4 @@
-package com.example.books;
+package com.example.books.book;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

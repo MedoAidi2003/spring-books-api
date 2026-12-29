@@ -1,4 +1,4 @@
-package com.example.books;
+package com.example.books.book;
 
 public record CreateBookRequest(String isbn, String title, String author) {
 

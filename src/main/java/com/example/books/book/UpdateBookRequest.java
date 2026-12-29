@@ -1,3 +1,3 @@
-package com.example.books;
+package com.example.books.book;
 
 public record UpdateBookRequest(String title, String author) {}
