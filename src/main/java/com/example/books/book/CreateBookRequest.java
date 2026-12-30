@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Size;
 
 public record CreateBookRequest(
     @NotBlank(message = "L'ISBN est obligatoire") 
-    @Pattern(regexp = "\\d{13}", message = "L'ISBN doit contenir 13 chiffres")
+    @Pattern(regexp = IsbnFormat.REGEXP, message = IsbnFormat.MESSAGE)
     String isbn, 
     
     @NotBlank(message = "Le titre est obligatoire") 
