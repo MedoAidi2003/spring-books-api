@@ -3,6 +3,8 @@ package com.example.books.book;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
+
 import java.net.URI;
 import java.util.List;
 
@@ -38,13 +40,13 @@ public class BookController {
             .orElse(ResponseEntity.notFound().build());
     }
     @PostMapping
-    public ResponseEntity<BookResponse> createBook(@RequestBody CreateBookRequest bookReq) {
+    public ResponseEntity<BookResponse> createBook(@Valid @RequestBody CreateBookRequest bookReq) {
         BookResponse newBookRes = bookService.create(bookReq);
         URI location = URI.create("/books/"+newBookRes.isbn());
         return ResponseEntity.created(location).body(newBookRes);
     }
     @PutMapping("/{isbn}")
-    public ResponseEntity<BookResponse> updateBook(@PathVariable String isbn, @RequestBody UpdateBookRequest bookReq) {
+    public ResponseEntity<BookResponse> updateBook(@PathVariable String isbn,@Valid @RequestBody UpdateBookRequest bookReq) {
         return bookService.update(isbn,bookReq)
             .map(ResponseEntity::ok)
             .orElse(ResponseEntity.notFound().build());
