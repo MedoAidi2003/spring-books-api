@@ -3,6 +3,9 @@ package com.example.books.book;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Pattern;
+
 import java.net.URI;
 import java.util.List;
 
@@ -32,25 +35,37 @@ public class BookController {
         return bookService.findAll();
     }
     @GetMapping("/{isbn}")
-    public ResponseEntity<BookResponse> getBookByIsbn(@PathVariable String isbn) {
+    public ResponseEntity<BookResponse> getBookByIsbn(
+            @PathVariable 
+            @Pattern(regexp = IsbnFormat.REGEXP, message = IsbnFormat.MESSAGE)
+            String isbn) {
         return bookService.findByIsbn(isbn)
             .map(ResponseEntity::ok)
             .orElse(ResponseEntity.notFound().build());
     }
     @PostMapping
-    public ResponseEntity<BookResponse> createBook(@RequestBody CreateBookRequest bookReq) {
+    public ResponseEntity<BookResponse> createBook(@Valid @RequestBody CreateBookRequest bookReq) {
         BookResponse newBookRes = bookService.create(bookReq);
         URI location = URI.create("/books/"+newBookRes.isbn());
         return ResponseEntity.created(location).body(newBookRes);
     }
     @PutMapping("/{isbn}")
-    public ResponseEntity<BookResponse> updateBook(@PathVariable String isbn, @RequestBody UpdateBookRequest bookReq) {
+    public ResponseEntity<BookResponse> updateBook(
+            @PathVariable 
+            @Pattern(regexp = IsbnFormat.REGEXP, message = IsbnFormat.MESSAGE)
+            String isbn,
+            @Valid 
+            @RequestBody 
+            UpdateBookRequest bookReq) {
         return bookService.update(isbn,bookReq)
             .map(ResponseEntity::ok)
             .orElse(ResponseEntity.notFound().build());
     }
     @DeleteMapping("/{isbn}")
-    public ResponseEntity<Void> deleteBook(@PathVariable String isbn){
+    public ResponseEntity<Void> deleteBook(
+            @PathVariable 
+            @Pattern(regexp = IsbnFormat.REGEXP, message = IsbnFormat.MESSAGE)
+            String isbn){
         return bookService.deleteByIsbn(isbn) ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
     }
     
